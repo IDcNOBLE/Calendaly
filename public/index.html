@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendaly — smart calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Calendar side -->
+    <main class="calendar-pane">
+      <header class="cal-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Calendaly</h1>
+        </div>
+        <div class="cal-nav">
+          <button id="prevBtn" class="icon-btn" title="Previous month">‹</button>
+          <button id="todayBtn" class="ghost-btn">Today</button>
+          <button id="nextBtn" class="icon-btn" title="Next month">›</button>
+          <h2 id="monthLabel" class="month-label"></h2>
+        </div>
+        <button id="addBtn" class="primary-btn">+ New event</button>
+      </header>
+
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div id="grid" class="grid"></div>
+    </main>
+
+    <!-- Chat / AI side -->
+    <aside class="chat-pane">
+      <div class="chat-head">
+        <div>
+          <h3>Brain dump</h3>
+          <p class="muted">Ramble, paste chats, list anything. Llama 3 finds the events.</p>
+        </div>
+        <span id="aiStatus" class="status-pill checking">checking…</span>
+      </div>
+
+      <div id="chatLog" class="chat-log"></div>
+
+      <div class="composer">
+        <textarea id="chatInput" placeholder="e.g. ok so dentist next tuesday at 9, lunch w/ sam friday, mums bday on the 28th, project deadline end of month, gym mon wed fri 7am…"></textarea>
+        <div class="composer-row">
+          <span class="hint">⏎ to send · Shift+⏎ for newline</span>
+          <button id="sendBtn" class="primary-btn">Extract &amp; add</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Day detail modal -->
+  <div id="dayModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <header class="modal-head">
+        <h3 id="dayModalTitle">Day</h3>
+        <button class="icon-btn close" data-close>✕</button>
+      </header>
+      <div id="dayEvents" class="day-events"></div>
+      <button id="dayAddBtn" class="ghost-btn full">+ Add event on this day</button>
+    </div>
+  </div>
+
+  <!-- Event editor modal -->
+  <div id="eventModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <header class="modal-head">
+        <h3 id="eventModalTitle">New event</h3>
+        <button class="icon-btn close" data-close>✕</button>
+      </header>
+      <form id="eventForm" class="event-form">
+        <label>Title<input type="text" id="f_title" required placeholder="What's happening?" /></label>
+        <div class="form-row">
+          <label>Date<input type="date" id="f_date" required /></label>
+          <label>Start<input type="time" id="f_start" /></label>
+          <label>End<input type="time" id="f_end" /></label>
+        </div>
+        <label>Notes<textarea id="f_notes" rows="3" placeholder="People, place, details…"></textarea></label>
+        <div class="color-row" id="colorRow"></div>
+        <div class="form-actions">
+          <button type="button" id="deleteEventBtn" class="danger-btn hidden">Delete</button>
+          <div class="spacer"></div>
+          <button type="button" class="ghost-btn" data-close>Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

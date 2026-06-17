@@ -1,0 +1,14 @@
+{
+  "name": "calendaly",
+  "version": "1.0.0",
+  "description": "A smart, Notion-style calendar that turns rambling text into organized events using a local Llama 3 model.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
